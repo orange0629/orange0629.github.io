@@ -703,6 +703,12 @@ footer.sticky-bottom {
           background-color: var(--global-theme-color);
           margin-bottom: 0.5rem;
 
+          // Only long venue names (>20 chars, flagged in bib.liquid) may wrap
+          &.badge-wrap {
+            white-space: normal;
+            line-height: 1.3;
+          }
+
           a {
             color: white;
 
@@ -1304,4 +1310,47 @@ ninja-keys::part(ninja-input-wrapper) {
 ::highlight(search) {
   background-color: var(--global-theme-color);
   color: var(--global-text-color);
+}
+
+// Animated holographic badge for award-winning papers
+.badge-outstanding {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(120deg, #ff3cac, #784ba0, #2b86c5, #784ba0, #ff3cac) !important;
+  background-size: 300% 100% !important;
+  box-shadow: 0 0 6px rgba(120, 75, 160, 0.55);
+  animation: outstanding-flow 6s linear infinite;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    animation: outstanding-shine 3s ease-in-out infinite;
+  }
+}
+
+@keyframes outstanding-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes outstanding-shine {
+  0% {
+    left: -60%;
+  }
+  60%,
+  100% {
+    left: 130%;
+  }
 }

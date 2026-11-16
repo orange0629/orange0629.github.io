@@ -7,13 +7,15 @@
         {%- assign abbr_list = entry.abbr | split: ',' -%}
         {%- for abbr_raw in abbr_list -%}
           {%- assign abbr_item = abbr_raw | strip -%}
+          {%- assign abbr_wrap = '' -%}
+          {%- if abbr_item.size > 20 -%}{%- assign abbr_wrap = ' badge-wrap' -%}{%- endif -%}
           {%- if site.data.venues[abbr_item] -%}
             {% assign venue_style = null %}
             {% if site.data.venues[abbr_item].color != blank %}
               {% assign venue_style = site.data.venues[abbr_item].color | prepend: 'style="background-color:' | append: '"' %}
             {%- endif -%}
             <abbr
-              class="badge rounded w-100"
+              class="badge rounded w-100{{ abbr_wrap }}"
               {% if venue_style %}
                 {{ venue_style }}
               {% endif -%}
@@ -25,7 +27,7 @@
               {% endif %}
             </abbr>
           {%- else -%}
-            <abbr class="badge rounded w-100">{{ abbr_item }}</abbr>
+            <abbr class="badge rounded w-100{{ abbr_wrap }}">{{ abbr_item }}</abbr>
           {%- endif -%}
         {%- endfor -%}
       {% endif %}
@@ -36,12 +38,14 @@
             {% assign venue_style = site.data.papertype[entry.papertype].color | prepend: 'style="background-color:' | append: '"' %}
           {%- endif -%}
           <abbr
-            class="badge rounded w-100"
+            class="badge rounded w-100 {{ site.data.papertype[entry.papertype].class }}"
             {% if venue_style %}
               {{ venue_style }}
             {% endif -%}
           >
-            {% if site.data.papertype[entry.papertype].url %}
+            {% if site.data.papertype[entry.papertype].class %}
+              <div>{{- entry.papertype -}}</div>
+            {% elsif site.data.papertype[entry.papertype].url %}
               <a href="{{ site.data.venues[entry.papertype].url }}">{{ entry.papertype }}</a>
             {% else %}
               <div style="color:#e8e8e8">{{- entry.papertype -}}</div>
@@ -258,6 +262,9 @@
       {% endif %}
       {% if entry.code %}
         <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
+      {% endif %}
+      {% if entry.data %}
+        <a href="{{ entry.data }}" class="btn btn-sm z-depth-0" role="button">Data</a>
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}

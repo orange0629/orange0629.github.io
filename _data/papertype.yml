@@ -6,3 +6,6 @@
 
 "Under Review":
   color: "#924E7D"
+
+"Outstanding Paper":
+  class: "badge-outstanding"

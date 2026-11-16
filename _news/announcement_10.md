@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Three papers accepted to ACL 2026!!! Thanks to all collaborators and see you in San Diego!
+Three papers accepted to [ACL 2026](https://2026.aclweb.org/)!!! Thanks to all collaborators and see you in San Diego!

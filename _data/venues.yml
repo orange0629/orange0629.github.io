@@ -40,3 +40,11 @@
 "ACL 2026 Findings":
   url: https://2026.aclweb.org/
   color: "#57C293"
+
+"Lifelong Agent @ COLM 2026":
+  url: https://lifelongagent.github.io/
+  color: "#0E7490"
+
+"NeurIPS 2026":
+  url: https://neurips.cc/Conferences/2026
+  color: "#4C1D95"
