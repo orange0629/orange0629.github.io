@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Honored to be recognized as an **Outstanding Reviewer** at [ACL 2026](https://2026.aclweb.org/)! This is my **third** Outstanding Reviewer award after [EACL 2026](https://2026.eacl.org/) and [EMNLP 2024](https://2024.emnlp.org/).
+Honored to be recognized as an **Outstanding Reviewer** 🏆 at [ACL 2026](https://2026.aclweb.org/)! This is my **third** Outstanding Reviewer award after [EACL 2026](https://2026.eacl.org/) and [EMNLP 2024](https://2024.emnlp.org/).

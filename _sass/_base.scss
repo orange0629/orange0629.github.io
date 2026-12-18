@@ -1324,6 +1324,11 @@ ninja-keys::part(ninja-input-wrapper) {
   box-shadow: 0 0 6px rgba(120, 75, 160, 0.55);
   animation: outstanding-flow 6s linear infinite;
 
+  // Keep the label white in both light and dark mode, like other badges
+  div {
+    color: #fff !important;
+  }
+
   &::after {
     content: "";
     position: absolute;
